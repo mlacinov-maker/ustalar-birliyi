@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="az">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Ustalar Birliyi</title>
+    <style>
+        body { font-family: sans-serif; text-align: center; background-color: #f4f4f4; padding: 50px; }
+        .container { background: white; padding: 30px; border-radius: 15px; box-shadow: 0 4px 8px rgba(0,0,0,0.1); display: inline-block; }
+        button { background-color: #28a745; color: white; border: none; padding: 15px 25px; border-radius: 5px; font-size: 18px; cursor: pointer; }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>Usta Qeydiyyat Sistemi</h1>
+        <p>Firebase bazasına qoşulma testi...</p>
+        <button onclick="bazaTesti()">Məlumatı Bazaya Göndər</button>
+    </div>
+
+    <script type="module">
+        import { initializeApp } from "https://www.gstatic.com/firebasejs/10.8.1/firebase-app.js";
+        import { getFirestore, collection, addDoc } from "https://www.gstatic.com/firebasejs/10.8.1/firebase-firestore.js";
+
+        // Sənin Firebase konfiqurasiyan
+        const firebaseConfig = {
+            apiKey: "AIzaSyAaZBAuD9pJDRx3fleFhxn...", 
+            authDomain: "ustalar-birliyi.firebaseapp.com",
+            projectId: "ustalar-birliyi",
+            storageBucket: "ustalar-birliyi.firebasestorage.app",
+            messagingSenderId: "417303141661",
+            appId: "1:417303141661:web:2172a2e57...",
+            measurementId: "G-ELZN4Z9GP2"
+        };
+
+        const app = initializeApp(firebaseConfig);
+        const db = getFirestore(app);
+
+        window.bazaTesti = async function() {
+            try {
+                const docRef = await addDoc(collection(db, "ustalar"), {
+                    ad: "Test Usta",
+                    tarix: new Date().toISOString()
+                });
+                alert("Uğurlu! Bazadakı ID: " + docRef.id);
+            } catch (e) {
+                alert("Xəta baş verdi: " + e.message);
+            }
+        }
+    </script>
+</body>
+</html>
